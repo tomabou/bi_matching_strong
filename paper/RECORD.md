@@ -18,7 +18,7 @@
 
 The [binary isolation paper](https://hexagonmath.org/2612.06996v1) keeps the price and direction routines and replaces the two unweighted searches with binary costs and forest contraction. It gives $O_\varepsilon(1+m^{1+\varepsilon})$ operations for fixed positive slack and recovers this paper's bound in Corollary 9. The present paper develops the dynamic routines.
 
-[Compare the thirteen papers](https://github.com/tomabou/math/blob/main/hexagon/README.md) · [日本語で読む](https://github.com/tomabou/math/blob/main/hexagon/README.ja.md)
+[Compare the fourteen papers](https://github.com/tomabou/math/blob/main/hexagon/README.md) · [日本語で読む](https://github.com/tomabou/math/blob/main/hexagon/README.ja.md)
 
 ## From the paper to Lean
 
@@ -41,7 +41,7 @@ bash scripts/cache.sh && bash verify.sh
 
 ## Editorial history
 
-This manuscript revises [Hexagon 2612.05948v2](https://hexagonmath.org/2612.05948v2). Diagrammed the two unweighted searches and their replacements in binary isolation. Clarified the initial memory assumption for rational sizes, the internal size threshold and the link to 2612.05444v2. The main theorem and Lean proof are unchanged.
+This manuscript revises [Hexagon 2612.05948v2](https://hexagonmath.org/2612.05948v2). Compared the operation bound with classical unweighted matching in the abstract. Diagrammed the two unweighted searches and their replacements in binary isolation. Clarified the initial memory assumption for rational sizes, the internal size threshold and the link to 2612.05444v2. The main theorem and Lean proof are unchanged.
 
 [v1](https://hexagonmath.org/2612.05948v1) → [v2](https://hexagonmath.org/2612.05948v2) · Version 2 added a front-page link to the Lean 4 repository.
 
