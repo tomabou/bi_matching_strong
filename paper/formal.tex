@@ -59,22 +59,22 @@ Numerical certificate & \code{BitBound/Window.lean}, \code{BitBound/Certified.le
 \end{table}
 
 \paragraph{Reproduction.}
-The companion repository is designated
+The \href{https://github.com/tomabou/bi_matching_strong/tree/d7a60450574ab857397865a1bceada6787fdeb0a}{proof snapshot at commit \code{d7a60450574a}} is available in
 \url{https://github.com/tomabou/bi_matching_strong}.
 The proof uses Lean 4.24.0 and mathlib v4.24.0 with revisions pinned in the Lake manifest. The SHA-256 digest of the file \code{PROOF-SHA256SUMS} for this version is
 \begin{center}\footnotesize\ttfamily
 ff2b22ac627e0ca2d06fd685860991951f3d695dbf62caa2c4558691113ce6b3
 \end{center}
-Run \code{bash scripts/cache.sh} and then \code{bash verify.sh} at the project root. The script builds both libraries, prints the statements and their axioms, replays project declarations and runs small examples. The main theorem uses \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The replay rechecks 19,269 declarations in a fresh environment containing the external imports. The main proof reaches 16,029 declarations from 656 modules. Replay uses the same Lean kernel and trusts the imported dependencies. The proof-generating metaprogram is absent from the logical dependency closure of the main theorem.
+Run \code{bash scripts/cache.sh} and then \code{bash verify.sh} at the project root. The script builds both libraries, prints the statements and their axioms, replays project declarations and runs small examples. The main theorem uses \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The run recorded in \code{verification/replay.txt} rechecked 19,269 declarations in a fresh environment containing the external imports. The main proof reaches 16,029 declarations from 656 modules. Replay uses the same Lean kernel and trusts the imported dependencies. The proof-generating metaprogram is absent from the logical dependency closure of the main theorem.
 
 \paragraph{Tests and their scope.}
 For \(4m\le2^{7600}\), \code{Checks.agreement} proves equality of the full and specialized real executions, including the final store and time. The specialization keeps the size calculation and executed tests and omits the unreachable dynamic code. Its rational instantiation was checked on 778 inputs, each with two starting stores. The cases comprise ten individual examples, all 256 assignments of absent, negative, zero or positive status to the four pairs of a \(2\times2\) graph, and all 512 edge supports on \(3\times3\) graphs with prescribed costs. Exhaustive enumeration checks both objectives. For the \(2\times2\) example in the introduction the rational run uses 75,204 charged operations. Enumeration is external to this count. The dynamic branch is covered by the general proof. The separate result \code{Checks.unbounded} constructs arbitrarily large feasible simple inputs passing the size tests.
 
 \section{Discussion}
 
-The potential bounds the number of steps without a minimum gap between costs. Lifting both queries through the same graph and accounting for absolute mass before cancellation bring the reduction below the \(m\sqrt n\) budget. The two unweighted searches still use the full bound.
+The potential bounds the number of steps without a minimum gap between costs. Lifting both queries through the same graph and accounting for absolute mass before cancellation bring the reduction below the \(m\sqrt n\) budget. The two unweighted searches still use the full bound here. The binary isolation method~\cite{Isolation} avoids these searches by exploiting a price identity even on surviving edges that belong to no perfect matching.
 
 Two questions remain. Can simpler partition and reporting structures give useful constants at realistic sizes? Can we achieve the same bound using only addition, subtraction and comparison on weights? Our normalized updates use exact quotients.
 
 \paragraph{Disclosure.}
-AI tools assisted with the mathematical development, Lean formalization, manuscript preparation and consistency checks. The author is responsible for the manuscript.
+AI tools assisted with the mathematical development, Lean formalization, manuscript preparation and consistency checks. OpenAI Codex also assisted with the editorial revision, including the comparison with binary isolation and the reproduction instructions. Lean~4 checks the formal declarations. Relating the specification to the prose requires separate review. The author is responsible for the manuscript.\par

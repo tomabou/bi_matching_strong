@@ -21,7 +21,7 @@ The quantifier order matters. A single finite program works at every size, inclu
 \(\left(\begin{smallmatrix}5&3\\1/2&-1/2\end{smallmatrix}\right)\),
 the cheapest perfect matching has cost \(7/2\), while the heaviest unrestricted matching is a single edge of weight \(5\). The two objectives use the same input numbers. The polynomial length guarantee concerns exact representations of arithmetic values. We count field operations, including multiplication and division, at unit cost and make no bit-time claim.
 
-\subsection{Comparison with earlier work}
+\subsection{Comparison with related work}
 
 Kuhn's Hungarian method \cite{Kuhn} gives the primal--dual perspective on assignment. In a shortest augmenting path implementation, a single search with Fibonacci heaps takes \(O(m+n\log n)\) time \cite{FT}. Up to \(n\) searches give \(O(nm+n^2\log n)\), independent of the magnitudes of the costs. Hopcroft and Karp \cite{HK} instead group short augmentations in phases for the cardinality problem. Gabow and Tarjan \cite{GT} obtained a closely related bound for weighted assignment by scaling integer costs. The number of scales introduces a dependence on the largest absolute cost.
 
@@ -41,6 +41,7 @@ Chen et al.\ (min-cost flow)~\cite{Chen} & \(m^{1+o(1)}\) & \(W=n^{O(1)}\) & Yes
 van den Brand et al.\ (min-cost flow)~\cite{Det} & \(m^{1+o(1)}\) & \(W=n^{O(1)}\) & No\\
 \midrule
 This work (Theorem~\ref{thm:main}) & \(O(m\sqrt n)\) & Real & No\\
+Binary isolation~\cite{Isolation} & \(O_\varepsilon(m^{1+\varepsilon})\) & Real & No\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -49,12 +50,31 @@ For integral data the comparison changes substantially. Van den Brand et al.\ \c
 
 For \(m=\Theta(n)\), the heap-based assignment bound specializes to \(O(n^2\log n)\) and ours to \(O(n^{3/2})\). For \(m=\Theta(n^2)\), the bounds are \(O(n^3)\) and \(O(n^{5/2})\), respectively. The gap to integer cost scaling is the factor \(\log(nW)\) in its operation bound. These comparisons concern asymptotic upper bounds. In particular, the size test in the verified program selects a simpler augmenting path algorithm on every feasible internal graph with at most \(2^{7600}\) edges. The faster branch is of theoretical interest.
 
+\paragraph{What changes with binary isolation?}
+This paper uses an unweighted search to find a feasible perfect matching before the weighted reduction and a second search to recover an optimal matching afterwards. The subsequent algorithm~\cite{Isolation} replaces both searches. It retains the dynamic price and direction queries, varies the fixed recursion depth and uses binary costs to recover a matching from the surviving edges. For each fixed \(\varepsilon>0\) it solves the same two problems on the same edge-list input in \(O_\varepsilon(1+m^{1+\varepsilon})\) operations. Its Corollary~9 also recovers the \(O(1+m\sqrt n)\) bound. The present paper gives the construction and analysis of the dynamic routines used in that reduction. The table below compares the large-instance routines on feasible simple subgraphs after selecting representatives of parallel edges.
+
+\begin{center}
+\begingroup\small
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xc>{\raggedright\arraybackslash}Xc>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & \textbf{Initialize} && \textbf{Filter} && \textbf{Recover}\\
+\midrule
+This paper & Search for a perfect matching & $\to$ & Keep exactly the optimal perfect matchings & $\to$ & Search the surviving graph without weights\\
+\addlinespace
+Binary isolation & Set vertex demands directly & $\to$ & Use the price and direction routines & $\to$ & Filter at binary costs, then peel the forest\\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{center}
+
 \paragraph{Connection with weighted linear matroid intersection.}
 Our treatment of arbitrary real weights draws on the author's strongly polynomial algorithm for weighted linear matroid intersection \cite[Sections~5.5 and~5.7]{Matoya}. Both algorithms fit weights by price differences. How small can the absolute residuals be if we allow \(k\) exceptions? For \(s\) pairs, the quantile lemma \cite[Lemma~5.4]{Matoya} finds a fit with few errors above a threshold \(\lambda\). If \(\lambda>0\), every admissible fit has more than \(k\) errors above \(\lambda/(4s+2)\). Our Lemma~\ref{lem:all} constructs one price that approximately minimizes the sum of capped absolute residuals for every cap at once. Section~\ref{sec:quantile} shows how choosing the cap \emph{after} fitting recovers both counts, with a different allowance for exceptions.
 
 In matroid intersection the largest residuals define a smaller recursive problem, and refinements of equal-price classes bound the work. In matching the threshold sets the scale for finding a price that remains useful after edge deletions. Subtracting \(p_u-p_v\) from \(c_{uv}\) shifts every perfect matching's cost by the same amount. Section~\ref{sec:progress} shows how to use the residuals themselves to update edge scales and measure progress by a clipped logarithmic potential.
 
-The bounds can be compared directly on a graph with \(q\) vertices per side and \(m>0\) edges. Give edge \(uv\) the unit columns \(e_u\) and \(e_v\) in two \(q\times m\) matrices. Common independent sets are exactly matchings, and those of size \(q\) are perfect. Negating the costs converts minimization to maximization. The general Las Vegas algorithm \cite[Theorem~1.1]{Matoya} uses \(O(mq^{3/2}\log^{O(1)}(2q))\) expected operations. Our deterministic algorithm works directly with the endpoints and uses \(O(m\sqrt q)\) operations.
+The bounds can be compared directly on a graph with \(q\) vertices per side and \(m>0\) edges. Give edge \(uv\) the unit columns \(e_u\) and \(e_v\) in two \(q\times m\) matrices. Common independent sets are exactly matchings, and those of size \(q\) are perfect. Use negated costs for the minimum-cost basis problem and the original weights for unrestricted maximization. These two calls to the general Las Vegas algorithm \cite[Theorem~1.1]{Matoya} use \(O(mq^{3/2}\log^{O(1)}(2q))\) expected operations in total. Our deterministic algorithm works directly with the endpoints and uses \(O(m\sqrt q)\) operations in one run.
 
 \paragraph{Methods and formal verification.}
 Our use of a dynamic cut query and a tree representation of price differences draws on the dual approach to decremental flow of van den Brand et al.\ \cite[Sections 4--5]{Dual}. We use ideas from deterministic cut--matching games \cite[Theorem 2.5]{CutGame} and sparse-cut maintenance of expander decompositions \cite[Sections 3--4]{Hua}. Here we also need a price with small weighted absolute residual, a way to protect that guarantee through deletions, and a way to apply the resulting dense vector updates with a bounded number of individual reports.
@@ -69,4 +89,4 @@ On a feasible simple graph with \(s\) edges, we spend \(O((s+1)^{5/4})\) operati
 \item \emph{Two queries on the same smaller graph.} A tree and a set of exceptional edges compress the price problem and its dual direction problem together. A separate reporting structure turns an implicit vector addition into a short list of coefficient changes (Sections~\ref{sec:oracle}--\ref{sec:updates}).
 \item \emph{A fixed recursion and a uniform bound.} Sixteen levels suffice. A strict exponent inequality absorbs all logarithmic factors before the unweighted searches are added (Section~\ref{sec:time}).
 \end{enumerate}
-Sections~\ref{sec:model} and~\ref{sec:formal} describe the program and its numerical certificate. We give the mathematical arguments and the interfaces between the data structures here. For the individual data-structure invariants and instruction counts we identify the corresponding proofs in the accompanying Lean development.
+Sections~\ref{sec:model} and~\ref{sec:formal} describe the program and its numerical certificate. We give the mathematical arguments and the interfaces between the data structures here. For the individual data-structure invariants and instruction counts we identify the corresponding proofs in the accompanying Lean development.\par

@@ -1,6 +1,8 @@
-# Strongly Polynomial Weighted Bipartite Matching in $O(m\sqrt n)$ Operations
+# Strongly Polynomial Weighted Bipartite Matching in $O(m\sqrt{n})$ Operations
 
 **Kazuki Matoya** · [Paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Main theorem](BitBound/Main.lean) · [Proof map](docs/proof-map.md) · [Verification](verification/README.md) · [日本語](README.ja.md)
+
+[Hexagon 2612.05948](https://hexagonmath.org/2612.05948) · [Guarantees and revision history](paper/RECORD.md) · [BibTeX](paper/citation.bib) · [Compare all 13 papers](https://github.com/tomabou/math/blob/main/hexagon/README.md)
 
 An edge list gives the sizes of the two sides and $m$ numbered edges on a total of $n$ vertices. Each edge has an arbitrary real weight. One deterministic program returns two answers in **$O(1+m\sqrt n)$ arithmetic and comparison operations**.
 
@@ -20,7 +22,7 @@ bash scripts/cache.sh
 bash verify.sh
 ```
 
-The first command fetches the mathlib cache for the imports used here. It needs network access on a fresh checkout. The second builds the project, audits the theorem statements and axioms, rechecks the logical declarations with Lean's kernel, and runs the rational examples. The [GitHub Actions workflow](.github/workflows/verify.yml) runs these checks and separately builds the paper. On a machine with limited resources, set `export LEAN_NUM_THREADS=2` before building. Allow several gigabytes for replay.
+The first command fetches the mathlib cache for the imports used here. It needs network access on a fresh checkout. The second builds the project, audits the theorem statements and axioms, rechecks the logical declarations with Lean's kernel, and runs the rational examples. To build the manuscript separately, run `bash scripts/paper.sh`. On a machine with limited resources, set `export LEAN_NUM_THREADS=2` before building. Allow several gigabytes for replay.
 
 The [toolchain](lean-toolchain) is Lean 4.24.0. The [Lake manifest](lake-manifest.json) pins mathlib v4.24.0 at `f897ebcf72cd16f89ab4577d0c826cd14afaafc7` and its dependencies. For the core operation bound alone use `lake build WeightedMatching`. For the full theorem build both libraries.
 
@@ -50,7 +52,7 @@ After parallel-edge simplification and a feasibility search, the weighted step k
 
 The dynamic branch uses a clipped logarithmic potential, simultaneous pricing and direction queries, and an amortized bound on the number of reported coefficient changes. The reduction takes $O((m_0+1)^{5/4})$ operations on a feasible simple graph with $m_0$ edges. The final exponent follows from $m_0\le n^2$ and the unweighted searches.
 
-**Practical scope.** The fixed constants are extremely large. The [size test](WeightedMatching/Gate/Tests.lean) selects exact augmentations for every feasible internal input with at most $2^{7600}$ edges. The formal proof covers both branches. The executable checks use a rational specialization of the small branch. The paper's comparison with integer-weight algorithms is in [Table 1](paper/main.pdf#page=2).
+**Practical scope.** The fixed constants are extremely large. The [size test](WeightedMatching/Gate/Tests.lean) selects exact augmentations for every feasible internal input with at most $2^{7600}$ edges. The formal proof covers both branches. The executable checks use a rational specialization of the small branch. The paper's comparison with integer-weight algorithms is in [Table 1](paper/main.pdf).
 
 ## Reading and citing
 
